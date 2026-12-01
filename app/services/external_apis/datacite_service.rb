@@ -55,7 +55,7 @@ module ExternalApis
         # Local logs for immediate debugging
         Rails.logger.error "DataCite Service Error [fetch_metadata]: #{error.message}"
         # External error tracking to notify the team
-        Rollbar.error(error, "DataCite Service Error [fetch_metadata] for DOI: #{doi}")
+        Rollbar.error(error, "DataCite Service Error [fetch_metadata] for DOI: #{doi}") if defined?(Rollbar)
         nil
       end
 

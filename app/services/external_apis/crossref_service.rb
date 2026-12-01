@@ -76,7 +76,7 @@ module ExternalApis
         # Local logs for immediate debugging
         Rails.logger.error "Crossref Service Error [fetch_metadata]: #{error.message}"
         # External error tracking to notify the team via Rollbar
-        Rollbar.error(error, "Crossref Service Error [fetch_metadata] for DOI: #{doi}")
+        Rollbar.error(error, "Crossref Service Error [fetch_metadata] for DOI: #{doi}") if defined?(Rollbar)
         nil
       end
     end
