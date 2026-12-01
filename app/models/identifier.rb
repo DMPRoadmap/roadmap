@@ -42,6 +42,8 @@ class Identifier < ApplicationRecord
 
   validate :value_uniqueness_without_scheme, unless: :schemed?
 
+  validate :valid_doi_format, if: -> { identifier_scheme&.name == 'doi' && value.present? }
+
   # ===============
   # = Scopes =
   # ===============
@@ -142,5 +144,12 @@ class Identifier < ApplicationRecord
                                        identifiable: identifiable).any?
       errors.add(:identifier_scheme, _('already assigned a value'))
     end
+  end
+
+  def valid_doi_format
+    raw_value = respond_to?(:value_without_scheme_prefix) ? value_without_scheme_prefix : value
+    return if ExternalApis::DoiResolutionService.normalize_doi(raw_value).present?
+
+    errors.add(:value, _('does not appear to be a valid DOI'))
   end
 end
