@@ -56,7 +56,7 @@ class PublicPagesController < ApplicationController
       file_name = "#{file_name}_v#{@template.version}"
       respond_to do |format|
         format.docx do
-          render docx: 'template_exports/template_export', filename: "#{file_name}.docx"
+          render docx: "#{file_name}.docx", template: 'template_exports/template_export'
         end
 
         format.pdf do
