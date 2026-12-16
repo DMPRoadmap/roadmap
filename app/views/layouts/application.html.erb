@@ -146,7 +146,14 @@
       CURRENT_LOCALE: LocaleService.to_gettext(locale: @current_locale.to_s),
 
       MORE_INFO: _("More info"),
-      LESS_INFO: _("Less info")
+      LESS_INFO: _("Less info"),
+
+      DOI_VALIDATION_EMPTY: _('Please enter a DOI string.'),
+      DOI_VALIDATION_INVALID: _('Does not appear to be a valid DOI.'),
+      DOI_VALIDATION_VERIFYING: _('Verifying...'),
+      DOI_BUTTON_TEXT_DEFAULT: _('Fetch & Add'),
+      DOI_MODERN_PATTERN: ExternalApis::DoiResolutionService::MODERN_DOI_PATTERN,
+      DOI_OLD_PATTERN: ExternalApis::DoiResolutionService::OLD_DOI_PATTERN,
     }.to_json
     %>
 

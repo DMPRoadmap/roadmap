@@ -62,3 +62,13 @@
   background-color: tint-color($color-primary-background, 40%);
   border: none;
 }
+
+#btn_prefill_doi {
+  background-color: $color-black;
+  color: $color-primary-text;
+  border: 1px solid $color-border-default;
+  padding: 0 20px;
+  font-size: 16px;
+  height: 40px;
+  white-space: nowrap;
+}

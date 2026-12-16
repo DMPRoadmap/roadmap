@@ -35,6 +35,8 @@ module DMPRoadmap
     config.x.organisation.do_not_reply_email 'do-not-reply@cc_curation_centre.org'
     # This email is used in email communications
     config.x.organisation.helpdesk_email = 'help@example.org'
+    # This email is used to contact developers
+    config.x.organisation.development_email = 'dmp-development@gw.alliancecan.ca'
     # Your organisation's telephone number - used on the contact us page
     config.x.organisation.telephone = '+1-123-123-1234'
     # Your organisation's address - used on the contact us page
