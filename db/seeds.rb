@@ -33,6 +33,11 @@ identifier_schemes = [
     description: 'Your institutional credentials',
     active: true,
     context: 11
+  },
+  {
+    name: 'doi',
+    description: 'DOI Service',
+    active: true
   }
 ]
 identifier_schemes.each { |is| IdentifierScheme.find_or_create_by(is) }
